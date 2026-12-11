@@ -1,0 +1,38 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.2+20261211
+# Linux launcher locating Python 3.11+.
+set -eu
+
+if [ "$(uname -s 2>/dev/null || printf unknown)" != "Linux" ]; then
+  echo "Error: VSRig targets Linux hosts only." >&2
+  exit 1
+fi
+
+_self="$0"
+if [ -L "$_self" ]; then
+  _self="$(readlink -f "$_self" 2>/dev/null || printf '%s' "$_self")"
+fi
+VSRIG_ROOT="$(CDPATH= cd -- "$(dirname -- "$_self")/.." && pwd -P)"
+export VSRIG_ROOT
+
+_py=""
+for _cand in "${VSRIG_PYTHON:-}" python3.14 python3.13 python3.12 python3.11 python3; do
+  [ -n "$_cand" ] || continue
+  if command -v "$_cand" >/dev/null 2>&1; then
+    if "$_cand" -c 'import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' >/dev/null 2>&1; then
+      _py="$(command -v "$_cand")"
+      break
+    fi
+  fi
+done
+
+if [ -z "$_py" ]; then
+  echo "Error: Python 3.11+ required." >&2
+  exit 1
+fi
+
+PYTHONPATH="${VSRIG_ROOT}/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec "$_py" -m vsrig.term.cli "$@"

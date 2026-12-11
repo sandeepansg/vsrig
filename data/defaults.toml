@@ -1,0 +1,81 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.2+20261211
+schema_version = "0.1.0-alpha.1+20260931"
+
+[meta]
+app_name = "vsrig"
+project_title = "VSRig"
+author = "Sandeepan Sengupta"
+copyright_start_year = 2026
+license = "MIT"
+proof_spec = "VSP1"
+
+[core]
+role = "client"
+
+[host]
+required_os = "Linux"
+client_arches = ["x86_64"]
+server_arches = ["x86_64", "aarch64"]
+min_glibc = "2.34"
+min_vm_max_map_count = 262144
+server_min_free_mib = 400
+client_sonames = ["libGL.so", "libX11.so", "libfontconfig.so", "libicuuc.so", "libssl.so"]
+server_sonames = ["libicuuc.so", "libssl.so", "libstdc++.so"]
+
+[release]
+channel = "stable"
+version = "latest"
+stable_api_url = "https://api.vintagestory.at/stable.json"
+unstable_api_url = "https://api.vintagestory.at/unstable.json"
+client_asset_key = "linux"
+server_asset_key = "linuxserver"
+arm64_overlay_api_url = "https://api.github.com/repos/anegostudios/VintagestoryServerArm64/releases"
+arm64_remove_entries = [
+  "VintagestoryServer",
+  "VintagestoryServer.deps.json",
+  "VintagestoryServer.dll",
+  "VintagestoryServer.pdb",
+  "VintagestoryServer.runtimeconfig.json",
+  "Lib",
+]
+keep_versions = 2
+
+[runtime]
+dotnet_mode = "isolated"
+dotnet_install_url = "https://dot.net/v1/dotnet-install.sh"
+channel_rules = [
+  { min_version = "1.22.0", channel = "10.0" },
+  { min_version = "1.21.0", channel = "8.0" },
+  { min_version = "1.18.8", channel = "7.0" },
+]
+
+[launcher]
+filename = "Vintagestory"
+
+[desktop]
+desktop_name = "Vintage Story"
+desktop_id = "vintagestory-vsrig.desktop"
+
+[server]
+port = 42420
+data_path = ""
+service_name = "vintagestory-server"
+
+[ui]
+default_mode = "auto"
+theme = "auto"
+
+[harmony]
+releases_api_url = "https://api.github.com/repos/pardeike/Harmony/releases"
+flavor = "fat"
+policy = "stock"
+version = ""
+fat_prefix = "Harmony-Fat."
+thin_prefix = "Harmony-Thin."
+compat_rules = [
+  { min_vs = "1.22.0", major_line = 2, tfms = ["net10.0", "net9.0", "net8.0", "net7.0", "net6.0", "netstandard2.0"] },
+  { min_vs = "1.21.0", major_line = 2, tfms = ["net8.0", "net7.0", "net6.0", "netstandard2.0"] },
+  { min_vs = "1.18.8", major_line = 2, tfms = ["net7.0", "net6.0", "netstandard2.0"] },
+]

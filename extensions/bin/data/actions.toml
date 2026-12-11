@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.5+20261211
+schema_version = "0.1.0-alpha.1+20260931"
+
+[[actions]]
+id = "bin.version"
+cli = "version"
+category = "meta"
+summary = "Show version"
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "bin.status"
+cli = "status"
+category = "informative"
+summary = "Asset, key, and target status"
+mutates = false
+needs_root = "never"
+params = [
+  { name = "reveal", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "bin.verify"
+cli = "verify"
+category = "informative"
+summary = "Verify asset integrity"
+mutates = false
+needs_root = "never"
+params = [
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "bin.pack"
+cli = "pack"
+category = "lifecycle"
+summary = "Pack or convert binary"
+mutates = true
+cli_only = true
+needs_root = "never"
+params = [
+  { name = "src", kind = "path", required = true },
+  { name = "fmt", kind = "choice", choices = ["bin", "png", "txt", "raw"], default = "bin" },
+  { name = "layout", kind = "choice", choices = ["square", "gist"], default = "gist" },
+  { name = "width", kind = "int", default = 0 },
+  { name = "encrypt", kind = "bool", default = false },
+  { name = "codec", kind = "choice", choices = ["auto", "lzma-x86", "lzma-arm64", "lzma", "zstd", "lzip", "brotli", "bz2", "zlib", "lz4", "raw"], default = "auto" },
+]
+
+[[actions]]
+id = "bin.unpack"
+cli = "unpack"
+category = "lifecycle"
+summary = "Extract asset to path"
+mutates = true
+cli_only = true
+needs_root = "never"
+params = [
+  { name = "dest", kind = "path", required = true },
+  { name = "no_exec", kind = "bool", default = false },
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "bin.apply"
+cli = "apply"
+category = "lifecycle"
+summary = "Apply binary swap"
+mutates = true
+needs_root = "never"
+params = [
+  { name = "dry_run", kind = "bool", default = false },
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "bin.restore"
+cli = "restore"
+category = "lifecycle"
+summary = "Restore default binary"
+mutates = true
+needs_root = "never"
+params = [
+  { name = "prune_installed", kind = "bool", default = false },
+  { name = "dry_run", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "bin.config.ls"
+cli = "config ls"
+category = "config"
+summary = "View settings"
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "bin.config.get"
+cli = "config get"
+category = "config"
+summary = "Get setting"
+mutates = false
+needs_root = "never"
+params = [
+  { name = "key", kind = "str", required = true },
+]
+
+[[actions]]
+id = "bin.config.set"
+cli = "config set"
+category = "config"
+summary = "Set setting"
+mutates = true
+cli_only = true
+needs_root = "never"
+params = [
+  { name = "key", kind = "str", required = true },
+  { name = "value", kind = "str", required = true },
+]
+
+[[actions]]
+id = "bin.config.unset"
+cli = "config unset"
+category = "config"
+summary = "Reset setting"
+mutates = true
+cli_only = true
+needs_root = "never"
+params = [
+  { name = "key", kind = "str", required = true },
+]
+
+[[actions]]
+id = "bin.config.check"
+cli = "config check"
+category = "config"
+summary = "Validate config"
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "bin.proof"
+cli = "proof"
+category = "informative"
+summary = "Latest report"
+mutates = false
+needs_root = "never"
+params = []

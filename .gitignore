@@ -1,0 +1,24 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Logs, runtime proofs, and sidecar metadata
+*.log
+*.vsp1.toml
+*.codec.toml
+
+# Local secrets, passphrases, keys, and binary payloads (never commit)
+config.toml
+.env
+.env.*
+*.key
+*.pass
+*.pem
+*.bin
+*.png
+*.tar.gz
+*.zip

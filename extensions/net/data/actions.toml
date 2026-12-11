@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.6+20261211
+schema_version = "0.1.0-alpha.1+20260931"
+
+[[actions]]
+id = "net.version"
+cli = "version"
+category = "meta"
+summary = "Show version"
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "net.status"
+cli = "status"
+category = "informative"
+summary = "Network and firewall"
+mutates = false
+needs_root = "never"
+params = [
+  { name = "reveal", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "net.up"
+cli = "up"
+category = "lifecycle"
+summary = "Start, join, open port"
+mutates = true
+needs_root = "conditional"
+params = [
+  { name = "ids", kind = "list", default = [] },
+  { name = "dry_run", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "net.down"
+cli = "down"
+category = "lifecycle"
+summary = "Leave network"
+mutates = true
+cli_only = true
+needs_root = "conditional"
+params = [
+  { name = "id", kind = "str", required = true },
+  { name = "dry_run", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "net.proof"
+cli = "proof"
+category = "informative"
+summary = "Latest report"
+mutates = false
+needs_root = "never"
+params = []

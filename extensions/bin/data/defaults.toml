@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.5+20261211
+schema_version = "0.1.0-alpha.1+20260931"
+
+[meta]
+app_name = "vsrig-bin"
+project_title = "VSRig-Bin"
+author = "Sandeepan Sengupta"
+copyright_start_year = 2026
+license = "MIT"
+proof_spec = "VSP1"
+frame_magic = "VSB2"
+
+[asset]
+source = ""
+format = "bin"
+layout = "gist"
+exe_name = ""
+
+[crypto]
+encrypt = false
+key_file = ""
+
+[target]
+dir = ""
+launcher = ""
+default_exe = "Vintagestory"
+desktop_path = ""
+desktop_id = "vintagestory-vsrig.desktop"
+desktop_name = "Vintage Story"
+
+[source]
+gist_api_base = "https://api.github.com/gists"
+
+[codecs]
+preferred_order = ["lzma-x86", "lzma-arm64", "lzma", "zstd", "lzip", "brotli", "bz2", "zlib", "lz4", "raw"]
+png_zlib_level = "auto"
+gist_width = 896
+block_align = 16

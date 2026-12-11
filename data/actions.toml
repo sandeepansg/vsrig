@@ -1,0 +1,287 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.4+20261211
+schema_version = "0.1.0-alpha.1+20260931"
+
+[[actions]]
+id = "core.version"
+cli = "version"
+category = "meta"
+summary = "Show version"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "core.status"
+cli = "status"
+category = "informative"
+summary = "Host and game status"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "core.proof"
+cli = "proof"
+category = "informative"
+summary = "Latest report"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "release.list"
+cli = "list"
+category = "informative"
+summary = "List versions"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = [
+  { name = "remote", kind = "bool", default = false },
+  { name = "channel", kind = "choice", choices = ["stable", "unstable"], default = "" },
+  { name = "limit", kind = "int", default = 10 },
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "core.sync"
+cli = "sync"
+category = "lifecycle"
+summary = "Install or update"
+roles = ["client", "server"]
+mutates = true
+needs_root = "conditional"
+params = [
+  { name = "ver", kind = "str", default = "" },
+  { name = "channel", kind = "choice", choices = ["stable", "unstable"], default = "" },
+  { name = "dry_run", kind = "bool", default = false },
+  { name = "offline", kind = "bool", default = false },
+  { name = "refresh_launcher", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "core.repair"
+cli = "repair"
+category = "lifecycle"
+summary = "Reinstall from cache"
+roles = ["client", "server"]
+mutates = true
+needs_root = "never"
+params = [
+  { name = "ver", kind = "str", default = "" },
+  { name = "channel", kind = "choice", choices = ["stable", "unstable"], default = "" },
+  { name = "dry_run", kind = "bool", default = false },
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "core.clean"
+cli = "clean"
+category = "lifecycle"
+summary = "Clean managed files"
+roles = ["client", "server"]
+mutates = true
+needs_root = "never"
+params = [
+  { name = "cache", kind = "bool", default = false },
+  { name = "versions", kind = "bool", default = false },
+  { name = "dotnet", kind = "bool", default = false },
+  { name = "proofs", kind = "bool", default = false },
+  { name = "all_scopes", kind = "bool", default = false },
+  { name = "confirm", kind = "bool", default = false },
+  { name = "dry_run", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "release.use"
+cli = "use"
+category = "lifecycle"
+summary = "Switch active version"
+roles = ["client", "server"]
+mutates = true
+needs_root = "never"
+params = [
+  { name = "ver", kind = "str", required = true },
+]
+
+[[actions]]
+id = "release.remove"
+cli = "remove"
+category = "lifecycle"
+summary = "Remove inactive version"
+roles = ["client", "server"]
+mutates = true
+needs_root = "never"
+params = [
+  { name = "ver", kind = "str", required = true },
+  { name = "confirm", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "client.launch"
+cli = "launch"
+category = "execution"
+summary = "Launch client"
+roles = ["client"]
+mutates = false
+needs_root = "never"
+params = [
+  { name = "ver", kind = "str", default = "" },
+]
+
+[[actions]]
+id = "server.start"
+cli = "start"
+category = "execution"
+summary = "Start server"
+roles = ["server"]
+mutates = true
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "server.stop"
+cli = "stop"
+category = "execution"
+summary = "Stop server"
+roles = ["server"]
+mutates = true
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "server.restart"
+cli = "restart"
+category = "execution"
+summary = "Restart server"
+roles = ["server"]
+mutates = true
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "server.console"
+cli = "console"
+category = "execution"
+summary = "Run in foreground"
+roles = ["server"]
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "server.unit"
+cli = "unit"
+category = "execution"
+summary = "Write systemd unit"
+roles = ["server"]
+mutates = true
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "config.ls"
+cli = "config ls"
+category = "config"
+summary = "View settings"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "config.get"
+cli = "config get"
+category = "config"
+summary = "Get setting"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = [
+  { name = "key", kind = "str", required = true },
+]
+
+[[actions]]
+id = "config.set"
+cli = "config set"
+category = "config"
+summary = "Set setting"
+roles = ["client", "server"]
+mutates = true
+cli_only = true
+needs_root = "never"
+params = [
+  { name = "key", kind = "str", required = true },
+  { name = "value", kind = "str", required = true },
+]
+
+[[actions]]
+id = "config.unset"
+cli = "config unset"
+category = "config"
+summary = "Reset setting"
+roles = ["client", "server"]
+mutates = true
+cli_only = true
+needs_root = "never"
+params = [
+  { name = "key", kind = "str", required = true },
+]
+
+[[actions]]
+id = "config.check"
+cli = "config check"
+category = "config"
+summary = "Validate config"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = []
+
+[[actions]]
+id = "harmony.status"
+cli = "harmony status"
+category = "lifecycle"
+summary = "Local vs remote status"
+roles = ["client", "server"]
+mutates = false
+needs_root = "never"
+params = [
+  { name = "ver", kind = "str", default = "" },
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "harmony.sync"
+cli = "harmony sync"
+category = "lifecycle"
+summary = "Update 0Harmony.dll"
+roles = ["client", "server"]
+mutates = true
+needs_root = "never"
+params = [
+  { name = "flavor", kind = "choice", choices = ["fat", "thin"], default = "fat" },
+  { name = "policy", kind = "choice", choices = ["minor-latest", "pinned", "stock"], default = "minor-latest" },
+  { name = "harmony_ver", kind = "str", default = "" },
+  { name = "ver", kind = "str", default = "" },
+  { name = "dry_run", kind = "bool", default = false },
+  { name = "offline", kind = "bool", default = false },
+]
+
+[[actions]]
+id = "harmony.restore"
+cli = "harmony restore"
+category = "lifecycle"
+summary = "Restore stock DLL"
+roles = ["client", "server"]
+mutates = true
+needs_root = "never"
+params = [
+  { name = "ver", kind = "str", default = "" },
+  { name = "dry_run", kind = "bool", default = false },
+]

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026-present Sandeepan Sengupta
+# File-Version: 0.1.0-alpha.5+20261211
+schema_version = "0.1.0-alpha.1+20260931"
+
+[meta]
+app_name = "vsrig-net"
+project_title = "VSRig-Net"
+author = "Sandeepan Sengupta"
+copyright_start_year = 2026
+license = "MIT"
+proof_spec = "VSP1"
+
+[zerotier]
+service_name = "zerotier-one"
+cli_bin = "zerotier-cli"
+networks_dir = "/var/lib/zerotier-one/networks.d"
+port = 42420
+transport_port = 9993
+interface_glob = "zt+"
+nft_interface_glob = "zt*"
